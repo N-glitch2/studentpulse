@@ -1,51 +1,180 @@
+/* =========================================================
+   StudentPulse - feuille de style
+   ========================================================= */
+
+/* ---------- Variables ---------- */
 :root {
     --couleur-principale: #4f46e5;
+    --couleur-secondaire: #7c3aed;
     --couleur-fond: #f5f6fa;
     --couleur-texte: #1f2937;
+    --couleur-texte-doux: #6b7280;
     --couleur-carte: #ffffff;
+    --couleur-bordure: #e5e7eb;
+    --largeur-max: 1100px;
+    --marge-page: clamp(1rem, 5vw, 2rem);
 }
 
-* { box-sizing: border-box; }
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
 
 body {
     margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;          /* footer toujours en bas */
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
     color: var(--couleur-texte);
     background: var(--couleur-fond);
+    overflow-wrap: break-word;
 }
 
+img, video, svg { max-width: 100%; height: auto; }
+
+table { display: block; overflow-x: auto; max-width: 100%; }
+
+h1 { color: var(--couleur-principale); font-size: clamp(1.6rem, 4vw + 1rem, 2.5rem); }
+h2 { font-size: clamp(1.25rem, 2vw + 1rem, 1.75rem); }
+
+:focus-visible { outline: 2px solid var(--couleur-principale); outline-offset: 2px; }
+
+/* ---------- Accessibilité ---------- */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    color: var(--couleur-principale);
+    z-index: 200;
+}
+
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+/* ---------- Mise en page ---------- */
+.container {
+    flex: 1;                         /* pousse le footer vers le bas */
+    width: 100%;
+    max-width: var(--largeur-max);
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2.5rem) var(--marge-page);
+}
+
+/* ---------- Header ---------- */
 .site-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     background: var(--couleur-principale);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+    position: relative;
+    max-width: var(--largeur-max);
+    margin-inline: auto;
+    padding: 0.75rem var(--marge-page);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
 .site-header a { color: #fff; text-decoration: none; }
-.site-header .logo { font-size: 1.25rem; font-weight: 700; }
-.site-header nav a { margin-left: 1rem; }
-.site-header nav a:hover { text-decoration: underline; }
 
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem;
+.site-header .logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-size: 1.25rem;
+    font-weight: 700;
 }
 
-h1 { color: var(--couleur-principale); }
+.slogan { font-size: 0.75rem; font-weight: 400; opacity: 0.85; }
 
+/* Menu (version bureau) */
+.menu { display: flex; gap: 0.25rem; }
+
+.menu a {
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.menu a:hover,
+.menu a:focus-visible { background: rgba(255, 255, 255, 0.18); }
+
+/* Bouton burger (caché sur bureau) */
+.burger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.burger:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.burger-barre {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+/* Animation burger -> croix */
+.burger.actif .burger-barre:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.actif .burger-barre:nth-child(2) { opacity: 0; }
+.burger.actif .burger-barre:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---------- Cartes ---------- */
 .card {
     background: var(--couleur-carte);
-    padding: 1.25rem 1.5rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
     margin-bottom: 1.25rem;
     border-radius: 10px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
+/* ---------- Accueil ---------- */
+.hero {
+    text-align: center;
+    padding: clamp(1.5rem, 5vw, 3rem) 1rem;
+    margin-bottom: 1.25rem;
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-secondaire));
+}
+
+.hero h1 { color: #fff; margin: 0 0 0.5rem; }
+.hero-sous-titre { margin: 0; font-size: 1.1rem; }
+
+.features { list-style: none; padding: 0; }
+
+.features li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.features li:last-child { border-bottom: none; }
+
+/* ---------- Page À propos ---------- */
 .membres {
     list-style: none;
     padding: 0;
@@ -62,55 +191,77 @@ h1 { color: var(--couleur-principale); }
     border-radius: 8px;
 }
 
-.membres span { color: #6b7280; font-size: 0.9rem; }
+.membres span { color: var(--couleur-texte-doux); font-size: 0.9rem; }
 
+/* ---------- Footer ---------- */
 .site-footer {
-    text-align: center;
-    padding: 1.5rem 1rem;
-    color: #6b7280;
+    margin-top: 2rem;
+    padding-block: 1.5rem;
+    background: #1f2937;
+    color: #d1d5db;
     font-size: 0.9rem;
 }
 
-/* Téléphone */
-@media (max-width: 600px) {
-    .site-header { flex-direction: column; align-items: flex-start; }
-    .site-header nav a { margin: 0 1rem 0 0; }
-    .card { padding: 1rem; }
-}
-
-.site-header .logo {
+.footer-inner {
+    max-width: var(--largeur-max);
+    margin-inline: auto;
+    padding-inline: var(--marge-page);
     display: flex;
-    flex-direction: column;
-    line-height: 1.2;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
 }
 
-.slogan {
-    font-size: 0.75rem;
-    font-weight: 400;
-    opacity: 0.85;
+.footer-inner p { margin: 0; }
+.footer-liens { display: flex; gap: 1rem; }
+.site-footer a { color: #fff; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* ---------- Mobile / tablette ---------- */
+@media (max-width: 768px) {
+    .burger { display: flex; }
+
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem var(--marge-page) 1rem;
+        background: var(--couleur-principale);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+
+        /* fermé par défaut */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+
+    .menu.ouvert {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .menu a {
+        padding: 0.9rem 0.5rem;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .menu a:last-child { border-bottom: 0; }
 }
 
-.hero {
-    text-align: center;
-    padding: 2rem 1rem ;
-    margin-top: 1.25rem;
-    margin-bottom: 1.25rem;
-    border-radius: 10px;
-    color: #fff;
-    background: linear-gradient(135deg, var(--couleur-principale), #7c3aed);
+/* ---------- Téléphone ---------- */
+@media (max-width: 600px) {
+    .footer-inner { flex-direction: column; text-align: center; }
 }
 
-.hero h1 { color: #fff; margin: 0 0 0.5rem; }
-.hero-sous-titre { margin: 0; font-size: 1.1rem; }
-
-.features {
-    list-style: none;
-    padding: 0;
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
 }
-
-.features li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-.features li:last-child { border-bottom: none; }
