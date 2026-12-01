@@ -1,5 +1,13 @@
 from django.shortcuts import render
 
+MEMBRES = [
+    {"nom": "Deodat AMEVOR", "role": "..."},
+    {"nom": "Naïma ALI KOSSO", "role": "..."},
+    {"nom": "Max PILATO", "role": "..."},
+]
 
-def accueil(request):
-    return render(request, 'events/accueil.html')
+def index(request):
+    return render(request, 'events/index.html')
+
+def about(request):
+    return render(request, "events/about.html", {"membres": MEMBRES})
