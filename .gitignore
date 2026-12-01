@@ -1,0 +1,16 @@
+# Environnement virtuel Python
+venv/
+.venv/
+
+# Base de données locale
+db.sqlite3
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+
+# Fichiers macOS
+.DS_Store
+
+# Configuration locale
+.env
