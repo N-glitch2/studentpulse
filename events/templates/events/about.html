@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}À propos{% endblock %}
+
+{% block content %}
+<h1>À propos</h1>
+
+<section class="card">
+    <h2>Qui sommes-nous ?</h2>
+    <p>
+        NomDeLaPlateforme est une plateforme qui permet aux étudiants de publier
+        des événements (soirées, conférences, tournois, sorties) et de s'y inscrire.
+        Elle est développée par un groupe d'étudiants dans le cadre de notre formation.
+    </p>
+</section>
+
+<section class="card">
+    <h2>L'équipe</h2>
+    <ul class="membres">
+        {% for membre in membres %}
+        <li>
+            <strong>{{ membre.nom }}</strong>
+            <span>{{ membre.role }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Règles d'usage</h2>
+    <ol>
+        <li>Respecte les autres : pas d'insultes, de harcèlement ni de discrimination.</li>
+        <li>Publie uniquement des événements réels, avec des informations exactes (date, lieu, description).</li>
+        <li>Les événements illégaux ou dangereux sont interdits.</li>
+        <li>Inscris-toi seulement si tu comptes venir, et désinscris-toi si tu as un empêchement.</li>
+        <li>L'organisateur est responsable de son événement et peut le modifier ou l'annuler.</li>
+        <li>Les contenus inappropriés peuvent être supprimés par l'équipe.</li>
+    </ol>
+</section>
+{% endblock %}

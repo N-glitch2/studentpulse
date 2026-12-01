@@ -1,6 +1,10 @@
-<header>
+<header class="site-header">
+    <a class="logo" href="{% url 'index' %}">
+        StudentPulse
+        <span class="slogan">Feel the campus. Live the moment.</span>
+    </a>
     <nav>
-        <a href="{% url 'accueil' %}">Accueil</a>
-        <a href="{% url 'aPropos' %}">A propos</a>
+        <a href="{% url 'index' %}">Accueil</a>
+        <a href="{% url 'a_propos' %}">À propos</a>
     </nav>
 </header>
