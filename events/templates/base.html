@@ -3,16 +3,26 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Mon site{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% block meta_description %}StudentPulse : découvre, publie et rejoins les événements étudiants.{% endblock %}">
+    <meta name="theme-color" content="#4f46e5">
+    <title>{% block title %}Accueil{% endblock %} | StudentPulse</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
 </head>
 <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
     {% include "partials/header.html" %}
 
-    <main>
+    <main id="contenu" class="container">
         {% block content %}{% endblock %}
     </main>
 
     {% include "partials/footer.html" %}
+
+    <script src="{% static 'js/menu.js' %}"></script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>

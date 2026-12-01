@@ -1,10 +1,20 @@
 <header class="site-header">
-    <a class="logo" href="{% url 'index' %}">
-        StudentPulse
-        <span class="slogan">Feel the campus. Live the moment.</span>
-    </a>
-    <nav>
-        <a href="{% url 'index' %}">Accueil</a>
-        <a href="{% url 'a_propos' %}">À propos</a>
-    </nav>
+    <div class="header-inner">
+        <a class="logo" href="{% url 'index' %}">
+            StudentPulse
+            <span class="slogan">Feel the campus. Live the moment.</span>
+        </a>
+
+        <button class="burger" id="burger" type="button"
+                aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+            <span class="burger-barre"></span>
+            <span class="burger-barre"></span>
+            <span class="burger-barre"></span>
+        </button>
+
+        <nav class="menu" id="menu" aria-label="Navigation principale">
+            <a href="{% url 'index' %}">Accueil</a>
+            <a href="{% url 'a_propos' %}">À propos</a>
+        </nav>
+    </div>
 </header>
