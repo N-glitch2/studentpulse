@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from events.models import Events
 
 MEMBRES = [
     {"nom": "Deodat AMEVOR", "role": "..."},
@@ -11,3 +12,11 @@ def index(request):
 
 def about(request):
     return render(request, "events/about.html", {"membres": MEMBRES})
+
+def liste_evenements(request):
+    evenements = (
+        Events.objects
+        .select_related("categoryId", "user_id")   # évite une requête SQL par événement
+        .order_by("dateOn")
+    )
+    return render(request, "events/evenements.html", {"evenements": evenements})

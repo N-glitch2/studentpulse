@@ -265,3 +265,35 @@ h2 { font-size: clamp(1.25rem, 2vw + 1rem, 1.75rem); }
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
 }
+
+/* ---------- Liste des événements ---------- */
+.evenements {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.evenement { margin-bottom: 0; }
+.evenement h2 { margin: 0.5rem 0; font-size: 1.2rem; }
+
+.evenement-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0 0 0.75rem;
+    color: var(--couleur-texte-doux);
+    font-size: 0.9rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #e0e7ff;
+    color: #3730a3;
+}

@@ -6,12 +6,8 @@ admin.site.register(Category)
 
 
 # @admin.register relie LivreAdmin au modèle Livre 
-@admin.register(Events) 
-class EventAdmin(admin.ModelAdmin): 
-    
-    list_display = ["name", "dateOn", "categoryId"] 
-    # Les filtres affichés sur le côté droit 
-    list_filter = ["categoryId"] 
-    # Où cherche la barre de recherche ; 
-
-    search_fields = ["name"] 
+@admin.register(Events)
+class EventsAdmin(admin.ModelAdmin):
+    list_display = ("name", "categoryId", "dateOn", "lieu", "user_id")
+    list_filter = ("categoryId",)
+    search_fields = ("name", "lieu")
