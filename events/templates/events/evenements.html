@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Événements{% endblock %}
+
+{% block content %}
+<h1>Événements</h1>
+
+{% if evenements %}
+<ul class="evenements">
+    {% for evenement in evenements %}
+    <li class="card evenement">
+        <span class="badge">{{ evenement.categoryId.name }}</span>
+        <h2>{{ evenement.name }}</h2>
+        <p class="evenement-infos">
+            <time datetime="{{ evenement.dateOn|date:'c' }}">
+                {{ evenement.dateOn|date:"l j F Y, H\hi" }}
+            </time>
+            <span>📍 {{ evenement.lieu }}</span>
+            <span>👤 Organisé par {{ evenement.user_id.username }}</span>
+        </p>
+        {% if evenement.description %}
+        <p>{{ evenement.description|truncatewords:30 }}</p>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<section class="card">
+    <p>Aucun événement pour le moment. Reviens bientôt !</p>
+</section>
+{% endif %}
+{% endblock %}
