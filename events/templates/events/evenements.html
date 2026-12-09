@@ -1,9 +1,27 @@
+
 {% extends "base.html" %}
 
 {% block title %}Événements{% endblock %}
 
 {% block content %}
 <h1>Événements</h1>
+
+<form method="get">
+    <label for="category">Filter by category:</label>
+
+    <select name="category" id="category">
+        <option value="">All categories</option>
+
+        {% for category in categories %}
+        <option value="{{ category.id }}"
+            {% if category_id == category.id|stringformat:"s" %}selected{% endif %}>
+            {{ category.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
 
 {% if evenements %}
 <ul class="evenements">
@@ -15,9 +33,10 @@
             <time datetime="{{ evenement.dateOn|date:'c' }}">
                 {{ evenement.dateOn|date:"l j F Y, H\hi" }}
             </time>
-            <span>📍 {{ evenement.lieu }}</span>
-            <span>👤 Organisé par {{ evenement.user_id.username }}</span>
+            <span>{{ evenement.lieu }}</span>
+            <span>Organized by {{ evenement.user_id.username }}</span>
         </p>
+
         {% if evenement.description %}
         <p>{{ evenement.description|truncatewords:30 }}</p>
         {% endif %}
@@ -26,7 +45,8 @@
 </ul>
 {% else %}
 <section class="card">
-    <p>Aucun événement pour le moment. Reviens bientôt !</p>
+    <p>No events found.</p>
 </section>
 {% endif %}
+
 {% endblock %}
