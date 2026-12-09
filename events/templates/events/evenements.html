@@ -5,7 +5,10 @@
 
 {% block content %}
 <h1>Événements</h1>
-
+{% if selected_category %}
+    <h2>Category: {{ selected_category.name }}</h2>
+    <a href="{% url 'evenements' %}">Back to all events</a>
+{% endif %}
 <form method="get">
     <label for="category">Filter by category:</label>
 
@@ -27,7 +30,9 @@
 <ul class="evenements">
     {% for evenement in evenements %}
     <li class="card evenement">
-        <span class="badge">{{ evenement.categoryId.name }}</span>
+        <a class="badge" href="?category={{ evenement.categoryId.id }}">
+    {{ evenement.categoryId.name }}
+</a>
         <h2>{{ evenement.name }}</h2>
         <p class="evenement-infos">
             <time datetime="{{ evenement.dateOn|date:'c' }}">
